@@ -16,7 +16,7 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://fareedtijani.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/fareed-tijani-b693492b9/)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:fareedtijani2810@gmail.com)
-[![HireJourney](https://img.shields.io/badge/HireJourney-5795c2?style=for-the-badge&logoColor=white)](https://hirejourney.xyz)
+[![HireJourney](https://img.shields.io/badge/HireJourney-5795c2?style=for-the-badge&logoColor=white)](https://hirejourney-alpha.vercel.app/)
 
 </div>
 
@@ -26,7 +26,7 @@
 
 I build and ship production software across **backend, frontend, mobile, and AI**.
 
-I'm the founder and sole engineer behind **[HireJourney](https://hirejourney.xyz)**, an AI career platform I built from scratch and continue to operate in production. It includes 40+ REST APIs, a React frontend, personalized AI career guidance, a Chrome extension, dual payment infrastructure, and production deployment across multiple services. The platform has processed **1,000+ resumes and generated 1,500+ ATS reports**.
+I'm the founder and sole engineer behind **[HireJourney](https://hirejourney-alpha.vercel.app)**, an AI career platform I built from scratch and continue to operate in production. It includes 40+ REST APIs, a React frontend, personalized AI career guidance, a Chrome extension, dual payment infrastructure, and production deployment across multiple services. The platform has processed **1,000+ resumes and generated 1,500+ ATS reports**.
 
 I've also built AI agents, Flutter mobile applications, e-commerce platforms, logistics systems, and backend APIs for real products and clients across fintech, healthcare, e-commerce, and logistics.
 
@@ -38,7 +38,7 @@ I work comfortably in existing codebases and from a blank repository. I learn qu
 
 <div align="center">
 
-**[→ hirejourney.xyz ←](https://hirejourney.xyz)**
+**[→ Hirejourney ←](https://hirejourney-alpha.vercel.app)**
 
 </div>
 
@@ -274,7 +274,7 @@ If you're building something ambitious and need an engineer who can **take a pro
 
 📧 **fareedtijani2810@gmail.com**
 
-[Portfolio](https://fareedtijani.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/fareed-tijani-b693492b9/) · [HireJourney](https://hirejourney.xyz)
+[Portfolio](https://fareedtijani.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/fareed-tijani-b693492b9/) · [HireJourney](https://hirejourney-alpha.vercel.app)
 
 ---
 
