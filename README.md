@@ -29,13 +29,9 @@
 
 I build and ship production software across **backend, frontend, mobile, and AI**.
 
-I'm the founder and sole engineer behind **[HireJourney](https://hirejourney-alpha.vercel.app)**, an AI career platform I built from scratch and continue to operate in production. It includes 40+ REST APIs, a React frontend, personalized AI career guidance, a Chrome extension, dual payment infrastructure, and production deployment across multiple services. The platform has processed **1,000+ resumes and generated 1,500+ ATS reports**.
+I'm the founder and sole engineer behind **[HireJourney](https://hirejourney-alpha.vercel.app)** (AI career platform) and the builder of **FlameTrack** (LPG distribution and fleet operations platform). Beyond those, I've built AI agents, Flutter apps, e-commerce platforms, logistics systems, and backend APIs across fintech, healthcare, e-commerce, and logistics.
 
-I've also built **FlameTrack**, a full-stack LPG distribution and fleet operations platform using **Java 21, Spring Boot, Next.js, TypeScript, and PostgreSQL**. It features real-time synchronization, inventory concurrency controls, GPS-geofenced operations, role-based workflows, automated testing, and API documentation.
-
-My other work includes AI agents, Flutter mobile applications, e-commerce platforms, logistics systems, and backend APIs for real products and clients across fintech, healthcare, e-commerce, and logistics.
-
-I work comfortably in existing codebases and from a blank repository. I learn quickly, ship fast, and use AI throughout my development workflow to research, implement, debug, and iterate faster while still understanding, testing, and taking ownership of what I ship.
+I work comfortably in existing codebases and from a blank repository. I learn quickly, ship fast, and use AI throughout my workflow to research, implement, debug, and iterate faster while still understanding, testing, and taking ownership of what I ship.
 
 ---
 
@@ -59,18 +55,13 @@ I work comfortably in existing codebases and from a blank repository. I learn qu
 ✦ Async LLM workflows + multi-model routing  ✦ React frontend + Chrome Extension
 ✦ JWT auth + Redis token blacklisting        ✦ 5+ job boards supported
 ✦ Paystack + Lemon Squeezy payments          ✦ IP-based local/global payment routing
-✦ Webhooks + rate limiting                   ✦ Docker · Fly.io · Vercel · Cloudflare
-✦ Automated CI/CD                            ✦ PostgreSQL + Redis
+✦ Webhooks + rate limiting                   ✦ Automated CI/CD
 
 ```
 
 ### Aria - Personalized AI Career Agent
 
-Aria isn't just a chatbot sitting beside the application.
-
-It uses a user's **resume, job-fit analyses, interview history, applications, and ongoing career activity** as persistent context to provide more relevant guidance over time.
-
-New activity and analysis results are incorporated into Aria's context, allowing it to build a better understanding of a user's **skills, gaps, interview performance, applications, and career goals**.
+Aria isn't just a chatbot sitting beside the application. It uses a user's **resume, job-fit analyses, interview history, applications, and ongoing career activity** as persistent context, incorporating new activity over time to build a sharper understanding of their **skills, gaps, interview performance, applications, and career goals**.
 
 ### Stack
 
@@ -90,113 +81,51 @@ New activity and analysis results are incorporated into Aria's context, allowing
 
 ## 🔥 FlameTrack - LPG Distribution & Fleet Operations Platform *(Live)*
 
-> A full-stack LPG distribution and fleet operations platform designed to bring gas plants, retail outlets, operations managers, and delivery drivers into one synchronized operational system.
+> A full-stack LPG distribution and fleet operations platform bringing gas plants, retail outlets, operations managers, and delivery drivers into one synchronized operational system.
 
 ### The Problem
 
-Managing an LPG distribution business involves multiple interconnected operations, including inventory management, tanker refills, retail sales, delivery trips, staff attendance, approvals, and financial records.
+Managing an LPG distribution business spans inventory, tanker refills, retail sales, delivery trips, staff attendance, approvals, and financial records. Handled manually or across disconnected systems, inventory discrepancies and poor visibility quickly pile up. FlameTrack centralizes these workflows with real-time visibility across roles.
 
-When these processes are handled manually or across disconnected systems, inventory discrepancies, poor operational visibility, and accountability challenges become difficult to manage.
+### 1. Backend Architecture & Auth
 
-I built FlameTrack to bring these operations together in one platform, providing centralized management and real-time visibility across different operational roles.
+I chose Java deliberately after spending much of my recent backend time in Python—wanting to sharpen my Java and Spring Boot skills on a substantial, production-style system rather than revisiting tutorials.
 
-### What's under the hood
+The backend uses a layered architecture separating controllers, services, repositories, entities, and security components:
 
+- Java 21, Spring Boot 4.1.2, Spring Data JPA/Hibernate, and Spring Validation
+- PostgreSQL hosted on Neon, S3-compatible storage via Neon Bucket, and Spring Boot Actuator for health monitoring
+- Spring Security with stateless JWT access/refresh tokens (`JJWT`), token versioning for session invalidation, and a custom access revocation filter
 
-```
+### 2. Real-Time Synchronization (SSE)
 
-✦ Java 21 + Spring Boot 4.1.2           ✦ Layered Backend Architecture
-✦ 5 Role-Based Operational Workspaces   ✦ JWT Access + Refresh Authentication
-✦ Real-Time SSE Synchronization         ✦ Post-Commit Event Broadcasting
-✦ Pessimistic Database Locking          ✦ Atomic Inventory Decrements
-✦ Idempotent Transaction Handling       ✦ GPS-Geofenced Sales Logging
-✦ GPS-Geofenced Staff Attendance        ✦ Photo-Proof Delivery Verification
-✦ Immutable Audit Vault                 ✦ Administrative Access Revocation
-✦ JUnit 5 + Mockito + MockMvc           ✦ Swagger / OpenAPI Documentation
-✦ Next.js 16 + React 19                 ✦ PostgreSQL + Docker + Fly.io
+To avoid staff manually refreshing dashboards for sales, refill requests, approvals, or deliveries, I built an authenticated Server-Sent Events (SSE) layer:
 
-```
-
-### 1. Backend Architecture - Java 21 & Spring Boot
-
-I deliberately chose Java for this project after spending much of my recent backend development time working with Python. I wanted to brush up on Java and get back into building with Spring Boot, so I decided to build something substantial rather than just revisit tutorials.
-
-The backend follows a layered architecture, separating application responsibilities across controllers, services, repositories, entities, and security components.
-
-Core implementation includes:
-
-- Java 21 and Spring Boot 4.1.2
-- Spring Security with stateless JWT authentication
-- Access and refresh token management using JJWT
-- Token versioning for session invalidation
-- Custom access revocation filter
-- Spring Data JPA and Hibernate
-- Spring Validation
-- PostgreSQL hosted on Neon
-- S3-compatible object storage using Neon Bucket
-- Spring Boot Actuator for application health monitoring
-
-### 2. Real-Time Synchronization with Server-Sent Events (SSE)
-
-I didn't want staff constantly refreshing their dashboards to see new sales, refill requests, approvals, or delivery updates. I implemented an authenticated SSE architecture that automatically synchronizes connected dashboards.
-
-**Backend implementation:**
-
-- Spring Boot `SseEmitter` for managing active connections
-- `@TransactionalEventListener` with `TransactionPhase.AFTER_COMMIT` to broadcast events only after successful database commits
-- 25-second heartbeat intervals
-- 30-minute connection timeout
-- Proxy buffering controls using `Cache-Control` and `X-Accel-Buffering` headers
-
-**Frontend implementation:**
-
-- Custom authenticated streaming using Fetch API, `ReadableStream`, and `TextDecoder`
-- Automatic JWT refresh when authentication expires
-- Exponential backoff reconnection
-- Debounced synchronization triggers
-- Browser focus, online, and visibility synchronization
-- 20-second fallback polling when SSE is unavailable
-
-Connected dashboards automatically synchronize when sales, refill requests, deliveries, and other operational activities occur.
+- **Backend:** `SseEmitter` with `@TransactionalEventListener(phase = AFTER_COMMIT)` so events broadcast only after committed transactions, 25s heartbeats, 30m timeouts, and proxy buffering controls (`Cache-Control`, `X-Accel-Buffering`)
+- **Frontend:** Custom streaming with Fetch API, `ReadableStream`, and `TextDecoder`, automatic JWT refresh, exponential backoff reconnection, debounced sync triggers, browser focus/online/visibility syncing, and 20s fallback polling
 
 ### 3. Inventory Integrity & Concurrency Control
 
-One of the areas I paid serious attention to was ensuring that concurrent operations couldn't compromise inventory consistency.
+To prevent negative inventory and double-counted updates under concurrent requests:
 
-- Pessimistic database locking using `LockModeType.PESSIMISTIC_WRITE`
-- Atomic conditional stock decrements using `decrementStockIfSufficient`
-- Idempotent transaction identifiers using `clientTransactionId`
-- Protection against duplicate transactions and concurrent inventory updates
+- Pessimistic database locking (`LockModeType.PESSIMISTIC_WRITE`)
+- Atomic conditional stock decrements (`decrementStockIfSufficient`)
+- Idempotent transaction identifiers (`clientTransactionId`)
 
-These mechanisms help prevent negative inventory and double-counted operations when multiple requests happen simultaneously.
+### 4. Role-Based Workspaces
 
-### 4. Role-Based Workspaces & Access Control
-
-Built five distinct operational workspaces, each with interfaces and workflows designed around its operational responsibilities:
-
-- Super Admin
-- Operations Manager
-- Plant Manager
-- Retail Attendant
-- Keke Driver
-
-Implemented stateless JWT authentication, access and refresh tokens, token versioning, session invalidation, and administrative application-wide access revocation.
+Five distinct operational workspaces tailored to each role's responsibilities: **Super Admin**, **Operations Manager**, **Plant Manager**, **Retail Attendant**, and **Keke Driver**—backed by the stateless JWT and administrative access revocation system above.
 
 ### 5. GPS-Geofenced Operations & Accountability
 
-Implemented location-aware operational workflows, including:
-
-- GPS-geofenced staff attendance
-- GPS-geofenced sales logging that checks whether a retail attendant is within the registered gas station's permitted area before allowing a sale to be recorded
-- Photo-proof verification for tanker refills
-- Photo-proof verification for Keke deliveries
-- Immutable audit records for operational activities
+- GPS-geofenced staff attendance and sales logging (verifying retail attendants are within the registered station's permitted area before recording a sale)
+- Photo-proof verification for tanker refills and Keke deliveries
+- Immutable audit vault for operational activities
 
 ### 6. Automated Testing & API Documentation
 
-Implemented backend unit and integration testing using **JUnit 5**, **Mockito**, and **Spring MockMvc**, covering critical business logic, inventory concurrency rules, role-based access enforcement, JWT security filters, and SSE event broadcasting.
-
-Integrated **Springdoc OpenAPI** and **Swagger UI** for interactive REST API documentation and endpoint exploration.
+- Unit and integration tests using **JUnit 5**, **Mockito**, and **Spring MockMvc** covering business logic, concurrency rules, RBAC enforcement, JWT filters, and SSE broadcasting
+- Interactive REST API docs via **Springdoc OpenAPI / Swagger UI**
 
 ### Stack
 
@@ -213,16 +142,12 @@ Integrated **Springdoc OpenAPI** and **Swagger UI** for interactive REST API doc
 
 ### Try It Out
 
-FlameTrack is live and includes preconfigured demo accounts for all five roles. No registration or account creation is required—select a role, log in, explore its workspace, and test the available workflows.
+Preconfigured demo accounts are available for all five roles—no registration required.
 
 - 🌐 [Open Live Application](https://lpg-frontend.fly.dev/dashboard)
 - 📖 [Explore API Documentation](https://lpg-distribution-api.fly.dev/swagger-ui/index.html#)
 
-Feedback on the architecture, workflows, UX, or implementation is always welcome.
-
-### What's Next?
-
-The next rollout is planned to extend FlameTrack beyond internal plant operations, allowing external retail shops to discover nearby LPG plants and place orders directly with plants around them.
+**What's next:** Extending FlameTrack beyond internal plant operations so external retail shops can discover nearby LPG plants and place orders directly.
 
 ---
 
@@ -286,13 +211,9 @@ stack = {
 
 ### 📈 Crypto Signal Agent - Adaptive AI Market Analysis
 
-> An AI-driven trading-analysis agent that combines live market data, financial news, technical indicators, funding data, and the outcomes of previous signals to generate, evaluate, and refine subsequent trading analyses.
+> An AI-driven trading-analysis agent combining live market data, financial news, technical indicators, funding data, and historical signal outcomes to generate and refine trading analyses.
 
-The system collects market data and news from multiple sources, runs technical and fundamental analysis, and uses Claude through OpenRouter to reason over the combined information.
-
-Historical signal outcomes are fed back into subsequent analyses, allowing the system to incorporate what happened previously rather than treating every signal as an isolated prediction.
-
-Signals are delivered in real time through Telegram.
+Collects data from multiple sources, runs technical and fundamental analysis, and uses Claude through OpenRouter to reason over combined context. Past signal outcomes are fed back into subsequent runs rather than treating each signal as isolated. Signals are delivered in real time via Telegram.
 
 `Python · FastAPI · Pandas · OpenRouter · Claude · Redis · NeonDB · CoinGecko · Binance API · Docker · Fly.io`
 
@@ -300,9 +221,7 @@ Signals are delivered in real time through Telegram.
 
 ### 👟 Shoe Store E-Commerce Platform
 
-> A full-stack e-commerce platform for a footwear retailer with a customer storefront and separate admin dashboard for managing products, inventory, and orders.
-
-Built the customer-facing shopping experience alongside the management workflows, with Cloudinary handling product imagery and Paystack powering online payments.
+> A full-stack footwear retailer platform with a customer storefront and separate admin dashboard for managing products, inventory, and orders.
 
 [`Live Demo →`](https://lamore.com.ng)
 
@@ -312,11 +231,9 @@ Built the customer-facing shopping experience alongside the management workflows
 
 ### 🦻 CommsBridge - AI Assistive Mobile App
 
-> An assistive mobile application designed to help hearing-impaired users follow conversations and identify potential hazards in their environment.
+> An assistive mobile app helping hearing-impaired users follow conversations and identify environmental hazards.
 
-Built the Flutter mobile application alongside backend AI services for speech-to-text transcription, multilingual translation, AI-powered conversation summarization, and environmental sound detection.
-
-The audio-processing pipeline was optimized to reduce processing time by approximately **40%**, with TensorFlow's YAMNet used for sound-event detection such as alarms and sirens.
+Built the Flutter app alongside backend AI services for speech-to-text transcription, multilingual translation, conversation summarization, and sound-event detection (alarms, sirens) using TensorFlow's YAMNet—cutting audio-processing time by ~**40%**.
 
 `Flutter · Dart · Java · Spring Boot · Python · FastAPI · TensorFlow · YAMNet · Gemini · AssemblyAI · Cloudinary · MySQL`
 
@@ -324,9 +241,7 @@ The audio-processing pipeline was optimized to reduce processing time by approxi
 
 ### 💄 Fabhands - Client Acquisition Platform
 
-> A client acquisition platform built for a UK-based freelance makeup artist, replacing repetitive pricing and availability conversations across DMs and WhatsApp with a single shareable experience.
-
-Built a link-in-bio style digital brochure with service information, pricing, and appointment booking designed around turning visitors into direct enquiries and bookings.
+> A link-in-bio digital brochure for a UK-based freelance makeup artist, replacing repetitive DM/WhatsApp pricing and availability chats with service details, pricing, and direct booking.
 
 [`Live Demo →`](https://fabhands-link.vercel.app/)
 
@@ -336,9 +251,7 @@ Built a link-in-bio style digital brochure with service information, pricing, an
 
 ### 📦 Consumer Data Ingestion System
 
-> A backend system designed to ingest, store, and query large consumer datasets with reliable filtering and pagination.
-
-The API supports multi-field filtering and offset-based pagination, with ingestion and retrieval separated so the data pipeline can evolve independently from query logic.
+> A backend system for ingesting, storing, and querying large consumer datasets with multi-field filtering and offset-based pagination, separating ingestion from query logic.
 
 `Python · Django · PostgreSQL · Railway · Render · Postman`
 
@@ -390,32 +303,15 @@ Built backend systems and REST APIs for web and mobile applications while contri
 
 ## 📌 About the Repositories
 
-A significant portion of my production work, **including the full HireJourney codebase**, lives in private repositories.
+A significant portion of my production work—**including the full HireJourney codebase**—lives in private repositories. Some client projects are protected by NDA (including fintech and healthcare apps involving KYC, payments, and mobile development), and earlier work includes internal products without public commit trails.
 
-Some client projects are also protected by NDA, including fintech and healthcare applications involving KYC, payments, and mobile development.
-
-Earlier work also includes contributions to internal products that don't have a public commit trail.
-
-**What's public here is only a fraction of what I've built and shipped.**
-
-I'm gradually building more in public through open-source projects, technical write-ups, and case studies.
+**What's public here is only a fraction of what I've built and shipped.** I'm gradually building more in public through open-source projects, technical write-ups, and case studies.
 
 ---
 
 ## 🤖 How I Build
 
-I use AI as part of my normal engineering workflow, not as a replacement for understanding the code.
-
-I use it to:
-
-* Research unfamiliar technologies and codebases
-* Explore implementation approaches
-* Prototype and iterate on features
-* Debug and investigate issues
-* Review alternative solutions
-* Move faster through repetitive engineering work
-
-I still **read the code, test the implementation, debug what breaks, and take responsibility for what ships.**
+I use AI as part of my normal engineering workflow—not as a replacement for understanding the code—to research unfamiliar codebases, explore approaches, prototype, debug, review alternatives, and move faster through repetitive work.
 
 ---
 
